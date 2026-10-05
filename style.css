@@ -103,6 +103,8 @@ h1, h2, h3 { text-wrap: balance; }
   transition: transform .2s, box-shadow .2s, background-color .2s;
 }
 .btn:hover { transform: translateY(-2px); }
+.btn-soon { cursor: default; }
+.btn-soon:hover { transform: none; }
 .btn-light { background: #fff; color: #1a237e; box-shadow: 0 12px 32px -12px rgb(10 14 60 / .6); }
 .btn-ghost { color: #fff; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .25); }
 .btn-ghost:hover { background: rgb(255 255 255 / .18); }
