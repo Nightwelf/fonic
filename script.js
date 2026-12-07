@@ -56,29 +56,3 @@ document.querySelectorAll('.card').forEach(card => card.addEventListener('pointe
   card.style.setProperty('--mx', `${e.clientX - r.left}px`);
   card.style.setProperty('--my', `${e.clientY - r.top}px`);
 }));
-
-// Test access request → Cloudflare worker → Telegram.
-const betaForm = document.getElementById('beta-form');
-const betaStatus = betaForm.querySelector('.beta-status');
-const betaBtn = betaForm.querySelector('button');
-
-betaForm.addEventListener('submit', async e => {
-  e.preventDefault();
-  betaBtn.disabled = true;
-  betaStatus.textContent = 'Отправляю…';
-  try {
-    const r = await fetch('https://feedback-worker.nightwelf.workers.dev/request-test-access', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.fromEntries(new FormData(betaForm))),
-    });
-    if (!r.ok) throw r;
-    betaForm.reset();
-    betaStatus.textContent = '✓ Запрос отправлен, приглашение придёт на почту';
-  } catch {
-    // Fields stay filled so nothing is lost.
-    betaStatus.innerHTML = 'Не отправилось — напишите на <a href="mailto:nightwelf@gmail.com">nightwelf@gmail.com</a>';
-  } finally {
-    betaBtn.disabled = false;
-  }
-});
